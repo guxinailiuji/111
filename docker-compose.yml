@@ -1,0 +1,30 @@
+version: '3.8'
+
+services:
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    restart: unless-stopped
+    depends_on:
+      - backend
+    networks:
+      - tgmeng-network
+
+  # 如果需要同时运行后端，取消下面的注释
+  # backend:
+  #   image: tgmeng/tgmeng-api:latest
+  #   ports:
+  #     - "4399:4399"
+  #   restart: unless-stopped
+  #   networks:
+  #     - tgmeng-network
+
+networks:
+  tgmeng-network:
+    driver: bridge
+
